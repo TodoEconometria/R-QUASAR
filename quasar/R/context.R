@@ -271,7 +271,8 @@ qsr_config <- function(significance_level = 0.05,
 #' (`qsr_model`, `qsr_table`, `qsr_plot`) use it automatically.
 #'
 #' @param data A data frame.
-#' @param name Character. Optional display name for the dataset.
+#' @param name Character. Optional name for the dataset. A named dataset is
+#'   also kept in the context store, so `qsr_panel(sources = )` can find it.
 #'
 #' @return Invisible - the data frame.
 #' @export
@@ -287,6 +288,10 @@ qsr_data <- function(data, name = NULL) {
 
   if (!is.null(name)) {
     .qsr_context$set("data_name", name)
+    # Kept by name too, so qsr_panel(sources = ) can combine several datasets
+    store <- .qsr_context$get("dataset_store") %||% list()
+    store[[name]] <- data
+    .qsr_context$set("dataset_store", store)
   }
 
   nr <- nrow(data)

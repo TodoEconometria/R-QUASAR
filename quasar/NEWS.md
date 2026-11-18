@@ -1,3 +1,16 @@
+# rquasar (development version)
+
+## Bug fixes
+
+* `qsr_panel(sources = )` now finds the datasets: `qsr_data(df, name = )` (and
+  therefore `qsr_read(name = )`) keeps each named dataset in the context store
+  that `sources` reads. Before, nothing wrote that store, so `sources` never
+  found a dataset and only warned. An unknown name now stops with the list of
+  available ones.
+* `qsr_report()` no longer fails when the context holds a model without a
+  coefficient table (e.g. a tree from `qsr_ml()`): such models are left out of
+  the models section, which names them, instead of breaking `modelsummary`.
+
 # rquasar 0.1.0
 
 First public release and first CRAN submission.

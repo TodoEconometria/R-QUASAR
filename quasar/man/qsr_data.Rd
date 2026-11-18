@@ -9,7 +9,8 @@ qsr_data(data, name = NULL)
 \arguments{
 \item{data}{A data frame.}
 
-\item{name}{Character. Optional display name for the dataset.}
+\item{name}{Character. Optional name for the dataset. A named dataset is
+also kept in the context store, so \code{qsr_panel(sources = )} can find it.}
 }
 \value{
 Invisible - the data frame.

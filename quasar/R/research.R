@@ -585,20 +585,17 @@ qsr_panel <- function(...,
 
   # Add datasets from context by name
   if (!is.null(sources)) {
-    for (src in sources) {
-      ctx <- .qsr_context$get("dataset_store")
-      if (!is.null(ctx) && src %in% names(ctx)) {
-        datasets[[src]] <- ctx[[src]]
-      } else {
-        # Try to get from named data in context
-        d <- tryCatch(.qsr_context$get_data(), error = function(e) NULL)
-        if (!is.null(d)) {
-          cli::cli_alert_warning(
-            "Source {.val {src}} not found in context store. Using active dataset."
-          )
-        }
-      }
+    store <- .qsr_context$get("dataset_store") %||% list()
+    missing_src <- setdiff(sources, names(store))
+    if (length(missing_src) > 0) {
+      available <- if (length(store) > 0) names(store) else "none"
+      cli::cli_abort(c(
+        "Source{?s} {.val {missing_src}} not found in the context store.",
+        "i" = "Register each dataset with a name, e.g. {.code qsr_data(df, name = \"wave1\")}.",
+        "i" = "Available: {.val {available}}."
+      ))
     }
+    datasets[sources] <- store[sources]
   }
 
   if (length(datasets) < 2) {
