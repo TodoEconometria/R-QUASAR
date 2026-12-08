@@ -46,19 +46,27 @@ jobs:
           # The heavy Suggests (RPostgres, sparklyr, reticulate, ...) are optional
           # connectors; like the local --as-cran run we do not require them.
           _R_CHECK_FORCE_SUGGESTS_: false
+          MATRIX_CONTAINER: ${{ matrix.container }}
         run: |
           export PATH="$HOME/.cargo/bin:$PATH"
-          # Install curl/rcmdcheck and the package's own dependencies (knitr is the
-          # VignetteBuilder) as binaries via pak; apt provides libcurl headers for
-          # any source fallback. Without the deps, R CMD check cannot build the
-          # vignette ("Build process failed").
           if command -v apt-get >/dev/null 2>&1; then
             apt-get update -qq || true
             apt-get install -y --no-install-recommends libcurl4-openssl-dev libssl-dev libxml2-dev || true
           fi
           Rscript -e 'if (!requireNamespace("pak", quietly = TRUE)) install.packages("pak", repos = "https://cloud.r-project.org")'
-          # dependencies = TRUE pulls the Suggests too (as P3M binaries): the
-          # vignettes exercise optional packages (survey, nycflights13, ...) and
-          # R CMD check re-builds them, so they must be present in the container.
-          Rscript -e 'pak::pkg_install(c("deps::.", "rcmdcheck"), dependencies = TRUE)'
-          Rscript -e 'rcmdcheck::rcmdcheck(".", args = c("--as-cran", "--no-manual"), error_on = "error")'
+          if [ "$MATRIX_CONTAINER" = "nosuggests" ]; then
+            # Depends-only run: install ONLY hard deps (Depends/Imports/LinkingTo)
+            # plus the test runner. The heavy optional connectors (sf, terra, V8,
+            # sparklyr, reticulate, tabulapdf, ...) are deliberately absent --
+            # their examples/tests are guarded by requireNamespace() -- and their
+            # system libs (gdal, v8, java) do not resolve on the Fedora image
+            # anyway (that is what broke the previous dependencies = TRUE run).
+            # Vignettes use optional Suggests, so they are skipped here.
+            Rscript -e 'pak::pkg_install(c("deps::.", "rcmdcheck", "testthat"), dependencies = c("Depends", "Imports", "LinkingTo"))'
+            Rscript -e 'rcmdcheck::rcmdcheck(".", args = c("--as-cran", "--no-manual", "--ignore-vignettes"), build_args = "--no-build-vignettes", error_on = "error")'
+          else
+            # Full run: all Suggests (as P3M binaries) and vignettes, which
+            # exercise optional packages (survey, nycflights13, ...).
+            Rscript -e 'pak::pkg_install(c("deps::.", "rcmdcheck"), dependencies = TRUE)'
+            Rscript -e 'rcmdcheck::rcmdcheck(".", args = c("--as-cran", "--no-manual"), error_on = "error")'
+          fi
