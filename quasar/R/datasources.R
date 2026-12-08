@@ -26,16 +26,11 @@
 #' `qsr_fetch("source_name", indicator = "indicator_id")`
 #'
 #' @examples
-#' \dontrun{
-#' # Search for GDP data across all sources
+#' # Search for GDP data across all sources (built-in catalog)
 #' qsr_search("GDP")
 #'
 #' # Search only in Eurostat and OECD
 #' qsr_search("inflation", sources = c("eurostat", "oecd"))
-#'
-#' # Then fetch what you found
-#' qsr_fetch("worldbank", indicator = "NY.GDP.PCAP.CD")
-#' }
 #'
 #' @export
 qsr_search <- function(query, sources = NULL, limit = 10L) {

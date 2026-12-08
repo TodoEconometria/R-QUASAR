@@ -275,16 +275,14 @@ qsr_spark <- function(master  = "local",
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' # World Bank GDP per capita
+#' \donttest{
+#' # World Bank GDP per capita (network access, no key required)
 #' qsr_fetch("worldbank", indicator = "NY.GDP.PCAP.CD",
 #'           country = "all", start = 2000, end = 2023)
-#'
-#' # FRED unemployment rate
+#' }
+#' \dontrun{
+#' # FRED needs a free API key in the FRED_API_KEY environment variable
 #' qsr_fetch("fred", series_id = "UNRATE")
-#'
-#' # Any CSV from URL
-#' qsr_fetch("url", url = "https://example.com/data.csv", format = "csv")
 #' }
 qsr_fetch <- function(source, ..., name = NULL, cache = TRUE) {
 
