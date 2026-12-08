@@ -72,6 +72,7 @@ test_that("qsr_tabulate(se=TRUE) reuses a registered design when none is passed"
 })
 
 test_that("qsr_svydesign requires weights", {
+  skip_if_not_installed("survey")
   d <- make_survey()
   expect_error(qsr_svydesign(data = d), "weights")
 })

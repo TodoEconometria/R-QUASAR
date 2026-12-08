@@ -6,6 +6,7 @@
 # ---- qsr_deploy() ----
 
 test_that("qsr_deploy() generates Shiny app files", {
+  skip_if_not_installed("shiny")
   qsr_reset()
   qsr_data(mtcars)
   qsr_model(mpg ~ wt + hp, name = "test_model")
@@ -58,6 +59,7 @@ test_that("qsr_deploy() fails with empty context", {
 })
 
 test_that("qsr_deploy() saves context correctly", {
+  skip_if_not_installed("shiny")
   qsr_reset()
   qsr_data(iris)
   qsr_model(Sepal.Length ~ Sepal.Width, name = "iris_lm")

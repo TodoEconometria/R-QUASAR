@@ -18,6 +18,7 @@ test_that(".qsr_require() passes for installed packages", {
 # ---- qsr_db() — SQLite (no server needed) ----------------------------------
 
 test_that("qsr_db() connects to in-memory SQLite", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   result <- qsr_db("sqlite", .conn = TRUE)
   expect_true(inherits(result, "DBIConnection"))
@@ -26,6 +27,7 @@ test_that("qsr_db() connects to in-memory SQLite", {
 })
 
 test_that("qsr_db() reads a table from SQLite", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   tmp <- tempfile(fileext = ".sqlite")
   con <- DBI::dbConnect(RSQLite::SQLite(), tmp)
@@ -40,6 +42,7 @@ test_that("qsr_db() reads a table from SQLite", {
 })
 
 test_that("qsr_db() executes a query", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   tmp <- tempfile(fileext = ".sqlite")
   con <- DBI::dbConnect(RSQLite::SQLite(), tmp)
@@ -55,6 +58,7 @@ test_that("qsr_db() executes a query", {
 })
 
 test_that("qsr_db() auto-registers data in context", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   tmp <- tempfile(fileext = ".sqlite")
   con <- DBI::dbConnect(RSQLite::SQLite(), tmp)
@@ -69,6 +73,7 @@ test_that("qsr_db() auto-registers data in context", {
 })
 
 test_that("qsr_db() with .conn = TRUE stores connection in context", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   qsr_db("sqlite", .conn = TRUE)
   conn <- .qsr_context$get_connection("db")
@@ -85,6 +90,7 @@ test_that("qsr_db() fails when both query and table given", {
 })
 
 test_that("qsr_db() without query/table just connects", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   result <- qsr_db("sqlite")
   expect_true(inherits(result, "DBIConnection"))
@@ -94,6 +100,8 @@ test_that("qsr_db() without query/table just connects", {
 # ---- qsr_db() + downstream pipeline ----------------------------------------
 
 test_that("qsr_db() → qsr_model() → qsr_table() pipeline works", {
+  skip_if_not_installed("RSQLite")
+  skip_if_not_installed("broom.helpers")
   qsr_reset()
   tmp <- tempfile(fileext = ".sqlite")
   con <- DBI::dbConnect(RSQLite::SQLite(), tmp)
@@ -135,6 +143,7 @@ test_that("qsr_python() fails gracefully without reticulate", {
 # ---- Context cleanup -------------------------------------------------------
 
 test_that("qsr_reset() cleans up database connections", {
+  skip_if_not_installed("RSQLite")
   qsr_reset()
   qsr_db("sqlite", .conn = TRUE)
   expect_true(!is.null(.qsr_context$get_connection("db")))

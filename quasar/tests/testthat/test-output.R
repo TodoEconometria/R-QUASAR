@@ -6,12 +6,14 @@
 # ---- qsr_table() tests -----------------------------------------------------
 
 test_that("qsr_table() creates a table from a linear model", {
+  skip_if_not_installed("broom.helpers")
   model <- lm(mpg ~ wt + hp, data = mtcars)
   result <- qsr_table(model, caption = "Test model table")
   expect_s3_class(result, "gt_tbl")
 })
 
 test_that("qsr_table() auto-detects model type", {
+  skip_if_not_installed("broom.helpers")
   model <- lm(mpg ~ wt, data = mtcars)
   result <- qsr_table(model)
   expect_s3_class(result, "gt_tbl")
@@ -28,6 +30,7 @@ test_that("qsr_table() creates custom table from data frame", {
 })
 
 test_that("qsr_table() respects format from context", {
+  skip_if_not_installed("broom.helpers")
   qsr_config(output_format = "chicago")
   model <- lm(mpg ~ wt, data = mtcars)
   result <- qsr_table(model)
@@ -36,6 +39,7 @@ test_that("qsr_table() respects format from context", {
 })
 
 test_that("qsr_table() exports to file", {
+  skip_if_not_installed("broom.helpers")
   model <- lm(mpg ~ wt, data = mtcars)
   tmp_dir <- tempfile("quasar_test_")
   dir.create(tmp_dir)
@@ -313,6 +317,7 @@ test_that("qsr_model() fails without data", {
 })
 
 test_that("qsr_table() zero-argument uses last model from context", {
+  skip_if_not_installed("broom.helpers")
   qsr_reset()
   qsr_data(mtcars)
   qsr_model(mpg ~ wt + hp)
@@ -365,6 +370,7 @@ test_that("qsr_plot() fails with no context", {
 })
 
 test_that("Full pipeline: qsr_data -> qsr_model -> qsr_table -> qsr_plot", {
+  skip_if_not_installed("broom.helpers")
   qsr_reset()
   qsr_data(mtcars)
   qsr_model(mpg ~ wt + hp)

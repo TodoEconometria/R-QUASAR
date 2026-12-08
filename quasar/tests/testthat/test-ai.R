@@ -31,6 +31,7 @@ test_that("qsr_ai_classify() fails without API key", {
 })
 
 test_that("qsr_ai_classify() fails on missing column", {
+  skip_if_not_installed("httr2")
   old_key <- Sys.getenv("ANTHROPIC_API_KEY")
   Sys.setenv(ANTHROPIC_API_KEY = "test_key")
   on.exit(Sys.setenv(ANTHROPIC_API_KEY = old_key))
