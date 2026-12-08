@@ -37,14 +37,17 @@
 #' @export
 #'
 #' @examples
-#' # Classic usage
-#' model <- lm(mpg ~ wt + hp, data = mtcars)
-#' qsr_table(model, caption = "Table 1. OLS estimates")
+#' # Regression tables use gtsummary, which needs 'broom.helpers'.
+#' if (requireNamespace("broom.helpers", quietly = TRUE)) {
+#'   # Classic usage
+#'   model <- lm(mpg ~ wt + hp, data = mtcars)
+#'   qsr_table(model, caption = "Table 1. OLS estimates")
 #'
-#' # Zero-argument usage (after qsr_data + qsr_model)
-#' qsr_data(mtcars)
-#' qsr_model(mpg ~ wt + hp)
-#' qsr_table()                    # uses last model
+#'   # Zero-argument usage (after qsr_data + qsr_model)
+#'   qsr_data(mtcars)
+#'   qsr_model(mpg ~ wt + hp)
+#'   qsr_table()                    # uses last model
+#' }
 #'
 qsr_table <- function(x          = NULL,
                       type       = NULL,

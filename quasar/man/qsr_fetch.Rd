@@ -28,9 +28,11 @@ Data is auto-registered in context and optionally cached.
 }
 \examples{
 \donttest{
-# World Bank GDP per capita (network access, no key required)
-qsr_fetch("worldbank", indicator = "NY.GDP.PCAP.CD",
-          country = "all", start = 2000, end = 2023)
+# World Bank needs the 'WDI' package and network access.
+if (requireNamespace("WDI", quietly = TRUE)) {
+  qsr_fetch("worldbank", indicator = "NY.GDP.PCAP.CD",
+            country = "all", start = 2000, end = 2023)
+}
 }
 \dontrun{
 # FRED needs a free API key in the FRED_API_KEY environment variable
